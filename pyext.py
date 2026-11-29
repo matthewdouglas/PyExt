@@ -124,15 +124,15 @@ inspect.getargspec = _argspec
 
 try:
     import IPython
-except ImportError:
+    import IPython.core.oinspect
+    oipyargspec = IPython.core.oinspect.getargspec
+except (ImportError, AttributeError):
     IPython = None
 else:
     # Replace IPython's argspec
-    oipyargspec = IPython.core.oinspect.getargspec
     def _ipyargspec(func):
         return _targspec(func, oipyargspec, '__orig_arg_ipy__')
     IPython.core.oinspect.getargspec = _ipyargspec
-
 class overload(object):
     '''Simple function overloading in Python.'''
     @classmethod
@@ -272,7 +272,7 @@ class _RuntimeModule(object):
     @staticmethod
     @overload.argc(2)
     def from_objects(name, docstring, **d):
-        '''Create a module at runtime from `d`.
+        r'''Create a module at runtime from `d`.
 
            :param name: The module name.
 
@@ -415,7 +415,7 @@ def annotate(*args, **kwargs):
     return _wrap
 
 def fannotate(*args, **kwargs):
-    '''Set function annotations using decorators.
+    r'''Set function annotations using decorators.
 
        :param \*args: The first positional argument is used for the function's return value; all others are discarded.
 
